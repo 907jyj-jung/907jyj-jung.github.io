@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JYJ Jung (@907jyj-jung) — AI Agent Security &amp; Verification Engineering</title>
-  <meta name="description" content="Independent systems and security engineer building VetAgent (live supply-chain security scanner for Grok Build, Claude Code, Codex & MCP) and BinOracle (zero-dep WASM CEGIS equivalence prover)." />
+  <title>JYJ Jung (@907jyj-jung) — AI Agent Security, Differential Verification &amp; Binary Analysis</title>
+  <meta name="description" content="Independent systems and security engineer building VetAgent v2.1.0 (zero-dep supply-chain security engine & Grok Build plugin) and BinOracle v0.3.0 (live client-side Browser WASM Workbench & CEGIS differential equivalence verification engine)." />
   <link rel="canonical" href="https://907jyj-jung.github.io/" />
   <style>
     :root {
@@ -22,28 +22,37 @@
     header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 36px; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap; }
     .brand { font-family: var(--mono); font-size: 0.95rem; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
-    nav { display: flex; gap: 20px; font-size: 0.9rem; }
+    nav { display: flex; gap: 20px; font-size: 0.9rem; flex-wrap: wrap; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--text); }
     .hero { padding: 52px 0 42px; }
     .kicker { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; max-width: 760px; margin-bottom: 18px; }
-    .lead { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin-bottom: 24px; }
-    .cta { display: inline-block; font-family: var(--mono); font-size: 0.88rem; padding: 11px 18px; border-radius: 9px; background: #0ea5e9; color: #04111d; font-weight: 700; text-decoration: none; margin-right: 10px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; max-width: 780px; margin-bottom: 18px; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 700px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta { display: inline-block; font-family: var(--mono); font-size: 0.86rem; padding: 11px 18px; border-radius: 9px; background: #0ea5e9; color: #04111d; font-weight: 700; text-decoration: none; }
+    .cta.ok { background: #10b981; color: #041410; }
     .cta.sec { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     section { padding: 40px 0; border-top: 1px solid var(--border); }
     h2 { font-size: 1.05rem; font-family: var(--mono); margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(17, 17, 20, 0.97) 58%); border-color: rgba(56, 189, 248, 0.4); }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .repo { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(17, 17, 20, 0.97) 62%); border-color: rgba(56, 189, 248, 0.4); }
+    .card.featured-green { background: linear-gradient(135deg, rgba(52, 211, 153, 0.07), rgba(17, 17, 20, 0.97) 62%); border-color: rgba(52, 211, 153, 0.35); }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .repo { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--text); text-decoration: none; }
     .repo:hover { color: var(--accent); }
     .tag { font-family: var(--mono); font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(52, 211, 153, 0.35); color: var(--ok); background: rgba(52, 211, 153, 0.08); }
     .desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
-    .links { display: flex; gap: 16px; font-family: var(--mono); font-size: 0.82rem; padding-top: 12px; border-top: 1px solid #1f1f24; flex-wrap: wrap; }
+    .desc code { font-family: var(--mono); font-size: 0.83rem; color: #e4e4e7; }
+    .links { display: flex; gap: 14px; font-family: var(--mono); font-size: 0.82rem; padding-top: 12px; border-top: 1px solid #1f1f24; flex-wrap: wrap; }
     .links a { color: var(--accent); text-decoration: none; }
     .links a:hover { text-decoration: underline; }
+    .contact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-size: 0.88rem; color: var(--muted); }
+    .contact-box strong { display: block; font-family: var(--mono); font-size: 0.84rem; color: var(--text); margin-bottom: 6px; }
+    .contact-box a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 0.82rem; }
+    .contact-box a:hover { text-decoration: underline; }
     footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--dim); font-family: var(--mono); }
     footer a { color: var(--muted); text-decoration: none; }
   </style>
@@ -53,78 +62,93 @@
     <header>
       <a class="brand" href="https://907jyj-jung.github.io/"><span class="dot"></span><span>907jyj-jung / lab</span></a>
       <nav>
-        <a href="https://907jyj-jung.github.io/vetagent/">VetAgent Live App</a>
-        <a href="https://907jyj-jung.github.io/binoracle/">BinOracle</a>
+        <a href="https://907jyj-jung.github.io/vetagent/">VetAgent Live Scanner</a>
+        <a href="https://907jyj-jung.github.io/binoracle/">BinOracle WASM Workbench</a>
         <a href="https://github.com/907jyj-jung">GitHub ↗</a>
       </nav>
     </header>
     <main>
       <div class="hero">
-        <div class="kicker">AI Agent Security &amp; Formal Verification</div>
-        <h1>Zero-dependency security &amp; verification engines for AI coding agents.</h1>
+        <div class="kicker">AI Agent Security, Differential Verification &amp; Binary Analysis</div>
+        <h1>Zero-dependency security &amp; differential verification engines.</h1>
         <p class="lead">
-          I'm <strong>JYJ Jung</strong> (<code>@907jyj-jung</code>) in Seoul. I build deterministic security auditors, native
-          <strong>Grok Build</strong> plugins, and binary verification tools that run with zero runtime dependencies.
+          I'm <strong>JYJ Jung</strong> (<code>@907jyj-jung</code>) in Seoul. I build deterministic AI coding-agent supply-chain
+          auditors, zero-build <strong>Grok Build</strong> plugins, and WebAssembly reverse-engineering &amp; differential
+          verification engines that run natively in Node.js and the browser with zero runtime dependencies.
         </p>
-        <a class="cta" href="https://907jyj-jung.github.io/vetagent/">Launch VetAgent Live Scanner ↗</a>
-        <a class="cta sec" href="https://github.com/907jyj-jung">GitHub Profile</a>
+        <div class="cta-row">
+          <a class="cta" href="https://907jyj-jung.github.io/vetagent/">Launch VetAgent Live Scanner ↗</a>
+          <a class="cta ok" href="https://907jyj-jung.github.io/binoracle/">Launch BinOracle WASM Workbench ↗</a>
+          <a class="cta sec" href="https://github.com/907jyj-jung">GitHub Profile</a>
+        </div>
       </div>
 
       <section>
-        <h2>// Public Projects</h2>
+        <h2>// Flagship Engineering Engines</h2>
         <div class="grid">
           <article class="card featured">
             <div>
               <div class="top">
                 <a class="repo" href="https://github.com/907jyj-jung/vetagent">vetagent</a>
-                <span class="tag">v2.0.0 · Main Project</span>
+                <span class="tag">v2.1.0 · Zero Deps</span>
               </div>
               <p class="desc">
-                Supply-chain security scanner &amp; trust auditor for AI coding agent skills, plugins, hooks, rules, and MCP servers
-                (Grok Build, Claude Code, Codex, Cursor). Scans any live public GitHub repository right in the browser in ~2 seconds,
-                decodes invisible Unicode tag smuggling (U+E0000–E007F), recursively re-scans Base64 hooks, exports SARIF 2.1.0,
-                supports Stage-2 Grok 4.7 semantic auditing, and installs natively via <code>grok plugin marketplace add 907jyj-jung/vetagent</code>.
+                Supply-chain security engine for AI coding agent skills, plugins, hooks, rules, and MCP servers
+                (Grok Build, Claude Code, Codex, Cursor). Combines a <strong>Shell AST Symbolic Evaluator (<code>VET-011</code>)</strong>,
+                <strong>JS/TS/Python Dataflow Taint Analyzer (<code>VET-012</code>)</strong>, <strong>Emoji Variation-Selector &amp; Unicode Tag-Block
+                smuggling decoder</strong>, a <strong>45-case adversarial evasion regression suite</strong> (33 attacks + 12 benign traps, 27/27 tests),
+                SARIF 2.1.0, and a <strong>zero-build Grok Build plugin</strong> (<code>${GROK_PLUGIN_ROOT}/runtime/cli.js</code>).
               </p>
             </div>
             <div class="links">
               <a href="https://907jyj-jung.github.io/vetagent/">Live Browser Scanner ↗</a>
               <a href="https://github.com/907jyj-jung/vetagent">Source ↗</a>
-              <a href="https://github.com/907jyj-jung/vetagent/releases/tag/v2.0.0">Release v2.0.0 ↗</a>
+              <a href="https://github.com/907jyj-jung/vetagent/blob/main/ARCHITECTURE.md">Architecture</a>
+              <a href="https://github.com/907jyj-jung/vetagent/blob/main/THREAT_MODEL.md">Threat Model</a>
+              <a href="https://github.com/907jyj-jung/vetagent/releases/tag/v2.1.0">v2.1.0 ↗</a>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card featured-green">
             <div>
               <div class="top">
                 <a class="repo" href="https://github.com/907jyj-jung/binoracle">binoracle</a>
-                <span class="tag">v0.2.0</span>
+                <span class="tag">v0.3.0 · Zero Deps</span>
               </div>
               <p class="desc">
-                Zero-dependency binary reverse engineering engine &amp; CEGIS differential equivalence prover (120+ WASM opcodes,
-                i64 BigInt, Linear Memory, Basic-Block CFG, BinDiff semantic differ, and 1,000-vector V8 oracle).
+                Binary reverse-engineering &amp; CEGIS differential equivalence verification engine with a
+                <strong>Live Client-Side Browser WASM Workbench</strong>. Features a multi-section WASM decoder/lifter
+                (globals, <code>.rodata</code> data segments, <code>0xfc</code> ops, <code>br_table</code>, ~150+ decoded / ~85+ lifted opcodes),
+                Basic-Block CFG, BinDiff semantic differ, <strong>trap-equivalence checking</strong>, hardened 1,000-vector V8 oracle
+                (<code>codeGeneration: { strings: false }</code>, <code>microtaskMode: "afterEvaluate"</code>), counterexample shrinking, <strong>7 built-in WASM challenges</strong>, and 21/21 tests.
               </p>
             </div>
             <div class="links">
+              <a href="https://907jyj-jung.github.io/binoracle/">Live Browser Workbench ↗</a>
               <a href="https://github.com/907jyj-jung/binoracle">Source ↗</a>
-              <a href="https://907jyj-jung.github.io/binoracle/">Live Docs ↗</a>
-              <a href="https://github.com/907jyj-jung/binoracle/releases/tag/v0.2.0">v0.2.0 ↗</a>
+              <a href="https://github.com/907jyj-jung/binoracle/blob/main/ARCHITECTURE.md">Architecture</a>
+              <a href="https://github.com/907jyj-jung/binoracle/blob/main/THREAT_MODEL.md">Threat Model</a>
+              <a href="https://github.com/907jyj-jung/binoracle/releases/tag/v0.3.0">v0.3.0 ↗</a>
             </div>
           </article>
+        </div>
+      </section>
 
-          <article class="card">
-            <div>
-              <div class="top">
-                <a class="repo" href="https://github.com/907jyj-jung/with-grok-builder">with-grok-builder</a>
-                <span class="tag">xAI Grok</span>
-              </div>
-              <p class="desc">
-                Grok Bot Studio — Human-in-the-loop voice-to-bot agent studio powered by xAI Grok &amp; Voice STT with a hard HTTP 403 approval gate.
-              </p>
-            </div>
-            <div class="links">
-              <a href="https://github.com/907jyj-jung/with-grok-builder">Source ↗</a>
-            </div>
-          </article>
+      <section>
+        <h2>// Security Disclosure &amp; Discussions</h2>
+        <div class="contact-row">
+          <div class="contact-box">
+            <strong>Private Vulnerability Disclosure</strong>
+            Report detection bypasses, parser bugs, or workbench security issues privately via GitHub Security Advisories:<br />
+            <a href="https://github.com/907jyj-jung/vetagent/security/advisories/new">vetagent Advisory ↗</a> ·
+            <a href="https://github.com/907jyj-jung/binoracle/security/advisories/new">binoracle Advisory ↗</a>
+          </div>
+          <div class="contact-box">
+            <strong>GitHub Discussions &amp; Issues</strong>
+            Architecture proposals, rule requests, and bug reports:<br />
+            <a href="https://github.com/907jyj-jung/vetagent/issues">vetagent Issues ↗</a> ·
+            <a href="https://github.com/907jyj-jung/binoracle/issues">binoracle Issues ↗</a>
+          </div>
         </div>
       </section>
     </main>
