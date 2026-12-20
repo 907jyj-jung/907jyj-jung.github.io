@@ -3,467 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JYJ Jung (@907jyj-jung) — Systems, Binary Verification &amp; Multi-Model Infrastructure</title>
-  <meta name="description" content="Open-source engineering lab by JYJ Jung (@907jyj-jung): zero-dependency binary reverse engineering, AST multi-model synthesis, sandboxed AI workers, wire-protocol proxies, and GEO compilers." />
+  <title>JYJ Jung (@907jyj-jung) — AI Agent Security &amp; Verification Engineering</title>
+  <meta name="description" content="Independent systems and security engineer building VetAgent (live supply-chain security scanner for Grok Build, Claude Code, Codex & MCP) and BinOracle (zero-dep WASM CEGIS equivalence prover)." />
   <link rel="canonical" href="https://907jyj-jung.github.io/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "JYJ Jung",
-    "alternateName": "907jyj-jung",
-    "url": "https://907jyj-jung.github.io/",
-    "sameAs": ["https://github.com/907jyj-jung"],
-    "jobTitle": "Independent Systems & AI Infrastructure Engineer",
-    "knowsAbout": [
-      "Binary Reverse Engineering",
-      "WebAssembly",
-      "CEGIS Formal Verification",
-      "TypeScript Compiler API",
-      "Model Context Protocol",
-      "Multi-Model AI Orchestration",
-      "Generative Engine Optimization"
-    ]
-  }
-  </script>
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #111114;
-      --surface-hover: #18181c;
-      --border: #27272a;
-      --border-strong: #3f3f46;
-      --text: #fafafa;
-      --muted: #a1a1aa;
-      --dim: #71717a;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
+      --bg: #09090b; --surface: #111114; --surface-hover: #18181c; --border: #27272a; --border-strong: #3f3f46;
+      --text: #fafafa; --muted: #a1a1aa; --dim: #71717a; --accent: #38bdf8; --ok: #34d399;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      background-image:
-        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08), transparent 42%),
-        radial-gradient(circle at 80% 10%, rgba(52, 211, 153, 0.06), transparent 36%);
+      background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65;
+      background-image: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.09), transparent 44%);
     }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 64px 24px 96px;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 48px;
-      border-bottom: 1px solid var(--border);
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 12px var(--accent-2);
-    }
-    nav {
-      display: flex;
-      gap: 20px;
-      font-size: 0.9rem;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 88px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 36px; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: var(--mono); font-size: 0.95rem; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
+    nav { display: flex; gap: 20px; font-size: 0.9rem; }
+    nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--text); }
-    .hero {
-      padding: 64px 0 52px;
-    }
-    .kicker {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.15;
-      max-width: 780px;
-      margin-bottom: 20px;
-    }
-    .lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 28px;
-    }
-    .metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .pill {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-    .pill strong { color: var(--text); font-weight: 600; }
-    section { padding: 44px 0; border-top: 1px solid var(--border); }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 24px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    h2 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      font-family: var(--mono);
-      color: var(--text);
-    }
-    .section-note { font-size: 0.85rem; color: var(--dim); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
-    }
-    .card:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-    .card.featured {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.06), rgba(17, 17, 20, 0.96) 55%);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .repo-name {
-      font-family: var(--mono);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .repo-name:hover { color: var(--accent); }
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      color: var(--accent-2);
-      background: rgba(52, 211, 153, 0.08);
-    }
-    .desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .spec {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--dim);
-      background: #0c0c0f;
-      border: 1px solid #1f1f23;
-      padding: 2px 8px;
-      border-radius: 5px;
-    }
-    .links {
-      display: flex;
-      gap: 14px;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      padding-top: 12px;
-      border-top: 1px solid #1f1f24;
-    }
-    .links a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .hero { padding: 52px 0 42px; }
+    .kicker { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; max-width: 760px; margin-bottom: 18px; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin-bottom: 24px; }
+    .cta { display: inline-block; font-family: var(--mono); font-size: 0.88rem; padding: 11px 18px; border-radius: 9px; background: #0ea5e9; color: #04111d; font-weight: 700; text-decoration: none; margin-right: 10px; }
+    .cta.sec { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.05rem; font-family: var(--mono); margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(17, 17, 20, 0.97) 58%); border-color: rgba(56, 189, 248, 0.4); }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .repo { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .repo:hover { color: var(--accent); }
+    .tag { font-family: var(--mono); font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(52, 211, 153, 0.35); color: var(--ok); background: rgba(52, 211, 153, 0.08); }
+    .desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+    .links { display: flex; gap: 16px; font-family: var(--mono); font-size: 0.82rem; padding-top: 12px; border-top: 1px solid #1f1f24; flex-wrap: wrap; }
+    .links a { color: var(--accent); text-decoration: none; }
     .links a:hover { text-decoration: underline; }
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .principle h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .principle p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .cmd-box {
-      background: #0c0c0f;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      color: #d4d4d8;
-      overflow-x: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .copy-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    footer {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.84rem;
-      color: var(--dim);
-      font-family: var(--mono);
-    }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--dim); font-family: var(--mono); }
     footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="https://907jyj-jung.github.io/">
-        <span class="dot"></span>
-        <span>907jyj-jung / lab</span>
-      </a>
+      <a class="brand" href="https://907jyj-jung.github.io/"><span class="dot"></span><span>907jyj-jung / lab</span></a>
       <nav>
-        <a href="#projects">Projects</a>
-        <a href="#principles">Principles</a>
-        <a href="https://907jyj-jung.github.io/llms.txt">llms.txt</a>
+        <a href="https://907jyj-jung.github.io/vetagent/">VetAgent Live App</a>
+        <a href="https://907jyj-jung.github.io/binoracle/">BinOracle</a>
         <a href="https://github.com/907jyj-jung">GitHub ↗</a>
       </nav>
     </header>
-
     <main>
       <div class="hero">
-        <div class="kicker">Open-Source Systems &amp; AI Infrastructure</div>
-        <h1>Deterministic compilers, binary verification, and multi-model agent protocols.</h1>
+        <div class="kicker">AI Agent Security &amp; Formal Verification</div>
+        <h1>Zero-dependency security &amp; verification engines for AI coding agents.</h1>
         <p class="lead">
-          I'm <strong>JYJ Jung</strong> (<code>@907jyj-jung</code>), an independent engineer in Seoul building
-          local-first developer infrastructure across <strong>xAI Grok</strong>, <strong>Anthropic Claude</strong>,
-          <strong>OpenAI GPT</strong>, and <strong>Google Gemini</strong> — with real parsers, execution oracles,
-          and zero hand-waving.
+          I'm <strong>JYJ Jung</strong> (<code>@907jyj-jung</code>) in Seoul. I build deterministic security auditors, native
+          <strong>Grok Build</strong> plugins, and binary verification tools that run with zero runtime dependencies.
         </p>
-        <div class="metrics">
-          <span class="pill"><strong>6</strong> Public Systems</span>
-          <span class="pill"><strong>Zero-Dep</strong> Core Engines</span>
-          <span class="pill"><strong>MCP</strong> + <strong>llms.txt</strong> Native</span>
-          <span class="pill"><strong>MIT</strong> Open Source</span>
-        </div>
+        <a class="cta" href="https://907jyj-jung.github.io/vetagent/">Launch VetAgent Live Scanner ↗</a>
+        <a class="cta sec" href="https://github.com/907jyj-jung">GitHub Profile</a>
       </div>
 
-      <section id="projects">
-        <div class="section-head">
-          <h2>// Featured Systems</h2>
-          <span class="section-note">All repositories ship runnable demos, automated tests, and live docs.</span>
-        </div>
+      <section>
+        <h2>// Public Projects</h2>
         <div class="grid">
           <article class="card featured">
             <div>
-              <div class="card-top">
-                <a class="repo-name" href="https://github.com/907jyj-jung/binoracle">binoracle</a>
-                <span class="tag">v0.2.0 · Flagship</span>
+              <div class="top">
+                <a class="repo" href="https://github.com/907jyj-jung/vetagent">vetagent</a>
+                <span class="tag">v1.0.0 · Main Project</span>
               </div>
               <p class="desc">
-                Zero-dependency binary reverse engineering engine &amp; CEGIS differential equivalence prover.
-                Decodes raw WebAssembly 1.0 binaries from scratch, lifts stack bytecode symbolically, inspects
-                PE/ELF Shannon entropy, and proves bit-exact equivalence across 1,000+ V8 fuzz vectors with automated
-                counterexample repair for Grok, Claude, GPT, and Gemini.
+                Supply-chain security scanner &amp; trust auditor for AI coding agent skills, plugins, hooks, rules, and MCP servers
+                (Grok Build, Claude Code, Codex, Cursor). Scans any live public GitHub repository right in the browser in ~2 seconds,
+                decodes invisible Unicode tag smuggling (U+E0000–E007F), recursively re-scans Base64 hooks, exports SARIF 2.1.0,
+                supports Stage-2 Grok 4.7 semantic auditing, and installs natively via <code>grok plugin marketplace add 907jyj-jung/vetagent</code>.
               </p>
-              <div class="specs">
-                <span class="spec">0 runtime deps</span>
-                <span class="spec">120+ WASM opcodes</span>
-                <span class="spec">i64 + Linear Memory</span>
-                <span class="spec">CFG + BinDiff</span>
-                <span class="spec">Shrinker + CEGIS</span>
+            </div>
+            <div class="links">
+              <a href="https://907jyj-jung.github.io/vetagent/">Live Browser Scanner ↗</a>
+              <a href="https://github.com/907jyj-jung/vetagent">Source ↗</a>
+              <a href="https://github.com/907jyj-jung/vetagent/releases/tag/v1.0.0">Release v1.0.0 ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="top">
+                <a class="repo" href="https://github.com/907jyj-jung/binoracle">binoracle</a>
+                <span class="tag">v0.2.0</span>
               </div>
+              <p class="desc">
+                Zero-dependency binary reverse engineering engine &amp; CEGIS differential equivalence prover (120+ WASM opcodes,
+                i64 BigInt, Linear Memory, Basic-Block CFG, BinDiff semantic differ, and 1,000-vector V8 oracle).
+              </p>
             </div>
             <div class="links">
               <a href="https://github.com/907jyj-jung/binoracle">Source ↗</a>
               <a href="https://907jyj-jung.github.io/binoracle/">Live Docs ↗</a>
-              <a href="https://github.com/907jyj-jung/binoracle/releases/tag/v0.2.0">Release v0.2.0 ↗</a>
+              <a href="https://github.com/907jyj-jung/binoracle/releases/tag/v0.2.0">v0.2.0 ↗</a>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-top">
-                <a class="repo-name" href="https://github.com/907jyj-jung/patchsynth">patchsynth</a>
-                <span class="tag">v0.2.0</span>
-              </div>
-              <p class="desc">
-                AST-level multi-branch semantic synthesizer and test-guided evolutionary merger that combines the best
-                functions from competing Claude, Gemini, GPT, and Grok branches into a single passing patch.
-              </p>
-              <div class="specs">
-                <span class="spec">TS Compiler API</span>
-                <span class="spec">Arity/export graph</span>
-                <span class="spec">MCP server</span>
-              </div>
-            </div>
-            <div class="links">
-              <a href="https://github.com/907jyj-jung/patchsynth">Source ↗</a>
-              <a href="https://907jyj-jung.github.io/patchsynth/">Live Docs ↗</a>
-              <a href="https://github.com/907jyj-jung/patchsynth/releases">v0.2.0 ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <a class="repo-name" href="https://github.com/907jyj-jung/repogeo">repogeo</a>
-                <span class="tag">v0.1.0</span>
-              </div>
-              <p class="desc">
-                Generative Engine Optimization (GEO) auditor, Okapi BM25 RAG chunk simulator, and AST-backed compiler
-                generating <code>llms.txt</code>, <code>AGENTS.md</code>, and Schema.org JSON-LD docs.
-              </p>
-              <div class="specs">
-                <span class="spec">Okapi BM25 RAG</span>
-                <span class="spec">10-point GEO audit</span>
-                <span class="spec">JSON-LD compiler</span>
-              </div>
-            </div>
-            <div class="links">
-              <a href="https://github.com/907jyj-jung/repogeo">Source ↗</a>
-              <a href="https://907jyj-jung.github.io/repogeo/">Live Docs ↗</a>
-              <a href="https://github.com/907jyj-jung/repogeo/releases">v0.1.0 ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <a class="repo-name" href="https://github.com/907jyj-jung/vm-intern">vm-intern</a>
-                <span class="tag">v0.2.0</span>
-              </div>
-              <p class="desc">
-                Supervised isolated worker MCP server letting frontier agents delegate edits and test-fix loops to
-                local models (Ollama/vLLM) inside Git worktree or Docker sandboxes with anti-cheat test gates.
-              </p>
-              <div class="specs">
-                <span class="spec">7-tool MCP</span>
-                <span class="spec">Docker --network none</span>
-                <span class="spec">Anti-cheat rollback</span>
-              </div>
-            </div>
-            <div class="links">
-              <a href="https://github.com/907jyj-jung/vm-intern">Source ↗</a>
-              <a href="https://907jyj-jung.github.io/vm-intern/">Live Docs ↗</a>
-              <a href="https://github.com/907jyj-jung/vm-intern/releases">v0.2.0 ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <a class="repo-name" href="https://github.com/907jyj-jung/wirefork">wirefork</a>
-                <span class="tag">v0.2.0</span>
-              </div>
-              <p class="desc">
-                4-way LLM wire-protocol translator, redacted SSE session tape recorder, mid-session model forking, and
-                zero-cost offline CI replay proxy across Claude, Gemini, GPT, and Grok.
-              </p>
-              <div class="specs">
-                <span class="spec">4-way Canonical IR</span>
-                <span class="spec">Live SSE fork</span>
-                <span class="spec">Trace Inspector UI</span>
-              </div>
-            </div>
-            <div class="links">
-              <a href="https://github.com/907jyj-jung/wirefork">Source ↗</a>
-              <a href="https://907jyj-jung.github.io/wirefork/">Live Docs ↗</a>
-              <a href="https://github.com/907jyj-jung/wirefork/releases">v0.2.0 ↗</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <a class="repo-name" href="https://github.com/907jyj-jung/with-grok-builder">with-grok-builder</a>
+              <div class="top">
+                <a class="repo" href="https://github.com/907jyj-jung/with-grok-builder">with-grok-builder</a>
                 <span class="tag">xAI Grok</span>
               </div>
               <p class="desc">
-                Grok Bot Studio — Human-in-the-loop voice-to-bot agent studio powered by xAI Grok and Voice STT with a
-                hard HTTP 403 approval gate before disk generation.
+                Grok Bot Studio — Human-in-the-loop voice-to-bot agent studio powered by xAI Grok &amp; Voice STT with a hard HTTP 403 approval gate.
               </p>
-              <div class="specs">
-                <span class="spec">xAI Grok + Voice STT</span>
-                <span class="spec">Zod + Vitest</span>
-                <span class="spec">Hard 403 gate</span>
-              </div>
             </div>
             <div class="links">
               <a href="https://github.com/907jyj-jung/with-grok-builder">Source ↗</a>
@@ -471,39 +127,7 @@
           </article>
         </div>
       </section>
-
-      <section id="principles">
-        <div class="section-head">
-          <h2>// Engineering Principles</h2>
-        </div>
-        <div class="principles">
-          <div class="principle">
-            <h3>1. Execution Truth Over Heuristics</h3>
-            <p>Never trust probabilistic text claims alone. Parse real ASTs and binary bytecode, execute live test suites, and prove equivalence with counterexample oracles.</p>
-          </div>
-          <div class="principle">
-            <h3>2. Deterministic Safety Boundaries</h3>
-            <p>Enforce file allowlists, immutable test hashes, sandbox isolation, and explicit approval gates in code — never in prompts.</p>
-          </div>
-          <div class="principle">
-            <h3>3. Protocol- &amp; Agent-Native Openness</h3>
-            <p>Every tool exposes clean CLI interfaces, MCP servers, open wire schemas, and machine-readable <code>llms.txt</code> + <code>AGENTS.md</code> specifications.</p>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-head">
-          <h2>// Try the Flagship in 10 Seconds</h2>
-          <span class="section-note">Zero API keys required for the 4-binary WASM CEGIS demo.</span>
-        </div>
-        <div class="cmd-box">
-          <code id="demo-cmd">git clone https://github.com/907jyj-jung/binoracle.git &amp;&amp; cd binoracle &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; node dist/cli.js demo</code>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('demo-cmd').textContent); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1500);">Copy</button>
-        </div>
-      </section>
     </main>
-
     <footer>
       <span>© 2026 JYJ Jung (@907jyj-jung) · Seoul, South Korea</span>
       <span><a href="https://github.com/907jyj-jung">github.com/907jyj-jung</a></span>
